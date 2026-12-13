@@ -64,7 +64,11 @@
             object-fit: cover;
             display: block;
         }
-        
+
+        .image-gallery img.map-image {
+            object-fit: contain;
+            background: #eee;
+        }
         .image-gallery figcaption {
             font-size: 12px;
             color: #777;
@@ -174,7 +178,7 @@
             find another interesting shopping centre.
         </p>
 
-    <div class="gallery">
+    <div class="image-gallery">
         
         <!-- Figure 1 -->
         <figure>
@@ -191,7 +195,7 @@
 
         <!-- Figure 2 -->
         <figure>
-            <img src="images/2.jpg"
+            <img class="map-image" src="images/2.jpg"
                  alt="Walking route from V City to GoGo Mall">
 
             <figcaption>
@@ -217,7 +221,7 @@
             commercial space beside its newer identity.
         </p>
 
-    <div class="gallery">
+    <div class="image-gallery">
         <!-- Figure 3 -->
         <figure>
             <img src="images/3.jpg"
