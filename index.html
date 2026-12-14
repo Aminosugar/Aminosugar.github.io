@@ -1,48 +1,627 @@
 
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Academic Blog</title>
+
+    <title>Knowing Local HK from GoGo Mall</title>
+
+    <link rel="stylesheet" href="style.css">
+
     <style>
+        /* General */
         body {
-            max-width: 850px;
-            margin: 60px auto;
-            padding: 0 25px;
-            font-family: Georgia, serif;
-            line-height: 1.8;
-            color: #333;
+            margin: 0;
             background: #faf9f6;
+            color: #333;
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.7;
         }
-        h1 { font-size: 36px; }
-        h2 { margin-top: 40px; }
-        a { color: #806b57; }
-        .date { color: #888; font-size: 14px; }
+
+        a {
+            color: inherit;
+        }
+
+        .index-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 30px;
+        }
+
+        h1, h2, h3 {
+            font-family: Arial, sans-serif;
+            font-weight: 500;
+        }
+
+        /* Navigation */
+        .index-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #ddd;
+            font-family: Arial, sans-serif;
+        }
+
+        .index-nav .site-name {
+            font-size: 17px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .index-nav .nav-links {
+            display: flex;
+            gap: 22px;
+        }
+
+        .index-nav a {
+            text-decoration: none;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .index-nav a:hover {
+            color: #a66b4f;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 65px 0 55px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.2;
+            margin: 0 auto 18px;
+            max-width: 850px;
+        }
+
+        .hero .subtitle {
+            max-width: 680px;
+            margin: 0 auto 30px;
+            color: #777;
+            font-size: 17px;
+        }
+
+        .hero img {
+            width: 100%;
+            max-height: 460px;
+            object-fit: cover;
+            display: block;
+            margin-top: 35px;
+        }
+
+        /* Section headings */
+        .index-section {
+            padding: 55px 0;
+            border-top: 1px solid #ddd;
+        }
+
+        .section-heading {
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-size: 27px;
+            margin: 0 0 8px;
+        }
+
+        .section-heading p {
+            color: #777;
+            margin: 0;
+            font-size: 15px;
+        }
+
+        /* About */
+        .about-description {
+            max-width: 760px;
+            color: #555;
+        }
+
+        .project-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .detail-item {
+            padding: 20px;
+            background: #f0eee8;
+        }
+
+        .detail-item h3 {
+            font-size: 15px;
+            margin: 0 0 10px;
+            color: #8b604c;
+        }
+
+        .detail-item p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* Post cards */
+        .post-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px 25px;
+        }
+
+        .post-card {
+            background: #fff;
+            border: 1px solid #e5e2dc;
+            overflow: hidden;
+        }
+
+        .post-card img {
+            display: block;
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .post-card-content {
+            padding: 20px;
+        }
+
+        .post-card h3 {
+            font-size: 20px;
+            line-height: 1.4;
+            margin: 0 0 12px;
+        }
+
+        .post-card p {
+            color: #666;
+            font-size: 14px;
+            margin: 0 0 15px;
+        }
+
+        .post-category {
+            color: #a16e52 !important;
+            font-family: Arial, sans-serif;
+            font-size: 11px !important;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .read-more {
+            display: inline-block;
+            margin-top: 5px;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            text-decoration: none;
+            border-bottom: 1px solid #a16e52;
+            padding-bottom: 3px;
+        }
+
+        .read-more:hover {
+            color: #a16e52;
+        }
+
+        /* Author */
+        .author-content {
+            max-width: 700px;
+            color: #555;
+        }
+
+        .author-name {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        /* References */
+        .references-list {
+            padding-left: 25px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .references-list li {
+            margin-bottom: 15px;
+            padding-left: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .references-list a {
+            color: #8b604c;
+        }
+
+        /* Footer */
+        .index-footer {
+            border-top: 1px solid #ddd;
+            padding: 25px 0;
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 650px) {
+            .index-container {
+                padding: 0 18px;
+            }
+
+            .index-nav {
+                align-items: flex-start;
+                gap: 15px;
+                flex-direction: column;
+            }
+
+            .index-nav .nav-links {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .hero {
+                padding: 45px 0;
+            }
+
+            .project-details,
+            .post-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .post-card img {
+                height: 210px;
+            }
+        }
     </style>
 </head>
+
 <body>
 
-    <h1>My Academic Blog</h1>
-    <p>Notes on language, literature and culture.</p>
+<div class="index-container">
 
-    <hr>
+    <!-- Navigation -->
+    <nav class="index-nav">
 
-    <h2>About</h2>
-    <p>Welcome to my blog! This is a space for my
-    academic reflections and course assignments.</p>
+        <a class="site-name" href="index.html">
+            Knowing Local HK
+        </a>
 
-    <h2>Blog Posts</h2>
-    <p class="date">December 2026</p>
-    <ul>
-        <li><a href="post1.html">Post 1</a></li>
-        <li><a href="post2.html">Post 2</a></li>
-        <li><a href="post3.html">Post 3</a></li>
-        <li><a href="post4.html">Post 4</a></li>
-    </ul>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#posts">Posts</a>
+            <a href="#author">Author</a>
+            <a href="#references">References</a>
+        </div>
 
-    <h2>References</h2>
-    <p>Selected readings and references.</p>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <header class="hero">
+
+        <h1>Knowing Local HK from GoGo Mall</h1>
+
+        <p class="subtitle">
+            An exploration of language, space and everyday practices
+            in a local shopping mall in Tuen Mun, Hong Kong.
+        </p>
+
+        <img src="images/3.jpg"
+             alt="The illuminated GoGo Mall sign in Tuen Mun">
+
+    </header>
+
+
+    <!-- About This Blog -->
+    <section class="index-section" id="about">
+
+        <div class="section-heading">
+            <h2>About This Blog</h2>
+            <p>Reading a local shopping mall through its signs and spaces.</p>
+        </div>
+
+        <div class="about-description">
+            <p>
+                This blog explores GoGo Mall in Tuen Mun, Hong Kong,
+                through the relationship between language, commercial
+                spaces and everyday life.
+            </p>
+
+            <p>
+                Drawing on concepts from linguistic landscape,
+                geosemiotics, vernacular space and non-place, it examines
+                how shop signs, visual displays and daily practices
+                contribute to the identity of a local shopping mall.
+            </p>
+        </div>
+
+        <div class="project-details">
+
+            <div class="detail-item">
+                <h3>Research Location</h3>
+                <p>
+                    GoGo Mall, Tuen Mun,
+                    Hong Kong
+                </p>
+            </div>
+
+            <div class="detail-item">
+                <h3>Research Perspective</h3>
+                <p>
+                    Linguistic Landscape<br>
+                    Geosemiotics<br>
+                    Vernacular Space<br>
+                    Non-place
+                </p>
+            </div>
+
+            <div class="detail-item">
+                <h3>Research Method</h3>
+                <p>
+                    Fieldwork<br>
+                    Photography<br>
+                    Visual Analysis
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Explore the Posts -->
+    <section class="index-section" id="posts">
+
+        <div class="section-heading">
+            <h2>Explore the Posts</h2>
+            <p>
+                Four perspectives on the language, spaces and everyday
+                life of GoGo Mall.
+            </p>
+        </div>
+
+        <div class="post-grid">
+
+            <!-- Post 1 -->
+            <article class="post-card">
+
+                <img src="images/1.jpg"
+                     alt="V City shopping mall in Tuen Mun">
+
+                <div class="post-card-content">
+
+                    <p class="post-category">
+                        Introduction · Spatial Context
+                    </p>
+
+                    <h3>One Street, Two Malls</h3>
+
+                    <p>
+                        An introduction to two contrasting shopping
+                        spaces in Tuen Mun.
+                    </p>
+
+                    <a class="read-more" href="post1.html">
+                        Read Post 1 →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- Post 2 -->
+            <article class="post-card">
+
+                <img src="images/5.jpg"
+                     alt="Bilingual signage at a local jeans shop">
+
+                <div class="post-card-content">
+
+                    <p class="post-category">
+                        Linguistic Landscape · Multilingualism
+                    </p>
+
+                    <h3>Reading the Signs: Whose Language Is This?</h3>
+
+                    <p>
+                        How Chinese, English and Japanese appear
+                        in local shop signs.
+                    </p>
+
+                    <a class="read-more" href="post2.html">
+                        Read Post 2 →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- Post 3 -->
+            <article class="post-card">
+
+                <img src="images/11.jpg"
+                     alt="A ground-floor snack shop in GoGo Mall">
+
+                <div class="post-card-content">
+
+                    <p class="post-category">
+                        Spatial Comparison · Commercial Practices
+                    </p>
+
+                    <h3>Two Floors, Not Two Worlds</h3>
+
+                    <p>
+                        A comparison of commercial displays and
+                        everyday activities across two floors.
+                    </p>
+
+                    <a class="read-more" href="post3.html">
+                        Read Post 3 →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- Post 4 -->
+            <article class="post-card">
+
+                <img src="images/19.jpg"
+                     alt="A tea shop counter with everyday objects">
+
+                <div class="post-card-content">
+
+                    <p class="post-category">
+                        Everyday Life · Local Identity
+                    </p>
+
+                    <h3>Lived-in Space: Where Shops Meet Daily Life</h3>
+
+                    <p>
+                        Everyday objects and informal changes that
+                        reveal the lived experience of local shops.
+                    </p>
+
+                    <a class="read-more" href="post4.html">
+                        Read Post 4 →
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- About the Author -->
+    <section class="index-section" id="author">
+
+        <div class="section-heading">
+            <h2>About the Author</h2>
+        </div>
+
+        <div class="author-content">
+
+            <p class="author-name">
+                Ami
+            </p>
+
+            <p>
+                An undergraduate student studying English and Japanese.
+                This blog documents my observations of GoGo Mall through
+                field photography and visual analysis, exploring how
+                language and everyday practices shape local commercial
+                spaces.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- References -->
+    <section class="index-section" id="references">
+
+        <div class="section-heading">
+            <h2>References</h2>
+            <p>Selected readings and sources informing this project.</p>
+        </div>
+
+        <ol class="references-list">
+
+            <li>
+                Augé, M. (1995).
+                <i>Non-places: Introduction to an anthropology of
+                supermodernity</i> (J. Howe, Trans.). Verso.
+                (Original work published 1992).
+            </li>
+
+            <li>
+                Civil Engineering and Development Department. (n.d.).
+                <i>W4 Tuen Mun New Town</i>.
+                <a href="https://www.cedd.gov.hk/eng/about-us/achievements/land/regional-development/w4-tuen-mun-new-town/index.html"
+                   target="_blank" rel="noopener noreferrer">
+                    View source
+                </a>.
+            </li>
+
+            <li>
+                Hutton, C. M. (2011).
+                <i>Vernacular spaces and non-places: Dynamics of the
+                Hong Kong linguistic landscape</i>.
+            </li>
+
+            <li>
+                MTR Corporation Limited. (n.d.).
+                <i>About Tuen Mun South Extension (TME)</i>.
+                <a href="https://mtrtuenmunsouth.hk/?lang=en"
+                   target="_blank" rel="noopener noreferrer">
+                    View source
+                </a>.
+            </li>
+
+            <li>
+                Sakura. (2019, June 14).
+                屯門 Go Go Mall！雅都商場變 5 萬呎掃街食場：22 間小食店，開至凌晨 2 點
+                [Go Go Mall in Tuen Mun: Eldo Court transformed into a
+                50,000-square-foot food court].
+                <i>新假期 (New Monday)</i>.
+                <a href="https://hk.news.yahoo.com/%E5%B1%AF%E9%96%80go-mall-%E9%9B%85%E9%83%BD%E5%95%86%E5%A0%B4%E8%AE%8A5%E8%90%AC%E5%91%8E%E6%8E%83%E8%A1%97%E9%A3%9F%E5%A0%B4-22%E9%96%93%E5%B0%8F%E9%A3%9F%E5%BA%97-%E9%96%8B%E8%87%B3%E5%87%8C%E6%99%A82%E9%BB%9E-131409123.html"
+                   target="_blank" rel="noopener noreferrer">
+                    View source
+                </a>.
+            </li>
+
+            <li>
+                Scollon, R., &amp; Scollon, S. W. (2003).
+                <i>Discourses in place: Language in the material world</i>.
+                Routledge.
+            </li>
+
+            <li>
+                Sun Hung Kai Properties. (n.d.).
+                <i>V city</i>.
+                <a href="https://www.shkp.com/en-US/our-business/hong-kong-properties/shopping-malls/v-city"
+                   target="_blank" rel="noopener noreferrer">
+                    View source
+                </a>.
+            </li>
+
+            <li>
+                Tuen Mun District Council. (n.d.).
+                <i>Articles: Geographical location, population and housing</i>.
+                <a href="https://www.districtcouncils.gov.hk/tm/english/info/highlight_01.html"
+                   target="_blank" rel="noopener noreferrer">
+                    View source
+                </a>.
+            </li>
+
+        </ol>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="index-footer">
+
+        <p>
+            Knowing Local HK from GoGo Mall
+        </p>
+
+        <p>
+            Fieldwork · Photography · Visual Analysis
+        </p>
+
+        <p>
+            © Ami
+        </p>
+
+    </footer>
+
+</div>
 
 </body>
 </html>
