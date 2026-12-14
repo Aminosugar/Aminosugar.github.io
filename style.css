@@ -296,9 +296,13 @@ figcaption {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px;
+    width: 100%;
+    align-items: stretch
 }
 
 .post-card {
+    width: 100%;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     height: 100%;
