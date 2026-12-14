@@ -128,6 +128,25 @@
                 font-size: 16px;
             }
         }
+        
+        .post-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .post-navigation a {
+            text-decoration: none;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .post-navigation a:hover {
+            color: #222;
+        }
     </style>
 
 </head>
@@ -329,10 +348,14 @@
     </article>
 
 
-    <!-- Back to Home -->
-    <p>
+    <!-- Post Navigation -->
+    <p class="post-navigation">
         <a class="back-link" href="index.html">
             ← Back to Home
+        </a>
+    
+        <a class="next-link" href="post2.html">
+            Next Post →
         </a>
     </p>
 
