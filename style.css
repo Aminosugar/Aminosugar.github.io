@@ -36,28 +36,19 @@ a:hover {
 ======================================== */
 
 nav {
-    width: 100%;
-    padding: 18px 8%;
-    background-color: #ffffff;
-    border-bottom: 1px solid #e8e6df;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+   border-bottom: 1px solid #ddd;
+   padding: 15px 0;
+   margin-bottom: 35px;
 }
 
 nav a {
-    color: #444444;
-    font-size: 14px;
-    margin-right: 22px;
-    letter-spacing: 0.5px;
-}
-
-nav a:last-child {
-    margin-right: 0;
+   margin-right: 20px;
+   color: #806b57;
+   text-decoration: none;
 }
 
 nav a:hover {
-    color: #829587;
+   text-decoration: underline;
 }
 
 
@@ -171,30 +162,34 @@ figcaption {
 /* Two-column Image Gallery */
 
 .image-gallery {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
-    margin: 30px 0;
+   display: grid;
+   grid-template-columns: repeat(2, 1fr);
+   gap: 20px;
+   margin: 30px 0;
 }
 
 .image-gallery figure {
-    margin: 0;
-    min-width: 0;
+   margin: 0;
+   min-width: 0;
 }
 
 .image-gallery img {
-    display: block;
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    border-radius: 3px;
+   width: 100%;
+   height: 300px;
+   object-fit: cover;
+   display: block;
 }
 
-/* For maps or images containing text */
-
 .image-gallery img.map-image {
-    object-fit: contain;
-    background-color: #eeeeea;
+   object-fit: contain;
+   background: #eee;
+}
+.image-gallery figcaption {
+   font-size: 12px;
+   color: #777;
+   line-height: 1.5;
+   margin-top: 8px;
+   text-align: left;
 }
 
 
@@ -223,7 +218,7 @@ figcaption {
 .hero img {
     display: block;
     width: 100%;
-    max-height: 460px;
+    max-height: 360px;
     object-fit: cover;
     margin: 35px auto 0;
     border-radius: 4px;
